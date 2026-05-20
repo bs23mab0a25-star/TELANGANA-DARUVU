@@ -21,6 +21,13 @@ if "selected_artist_id" not in st.session_state:
     st.session_state.selected_artist_id = None
 if "booking_artist" not in st.session_state:
     st.session_state.booking_artist = None
+if "filter_category" not in st.session_state:
+    st.session_state.filter_category = "All Categories"
+
+# Read pre-selected category from Home page click, then reset it
+incoming_category = st.session_state.filter_category
+if incoming_category != "All Categories":
+    st.session_state.filter_category = "All Categories"
 
 render_header("Browse Artists")
 
@@ -34,7 +41,8 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
     cat_options = ["All Categories"] + [c["name"] for c in CATEGORIES]
-    sel_category = st.selectbox("🎭 Category", cat_options)
+    default_cat_idx = cat_options.index(incoming_category) if incoming_category in cat_options else 0
+    sel_category = st.selectbox("🎭 Category", cat_options, index=default_cat_idx)
 
     sel_location = st.selectbox("📍 Location", LOCATIONS)
 
