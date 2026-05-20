@@ -93,6 +93,9 @@ if search_query or search_btn:
 # ── Categories ───────────────────────────────────────────────────────────────
 st.markdown('<div class="section-header">🎭 Explore Categories</div>', unsafe_allow_html=True)
 
+if "filter_category" not in st.session_state:
+    st.session_state.filter_category = "All Categories"
+
 cat_cols = st.columns(4)
 for i, cat in enumerate(CATEGORIES):
     with cat_cols[i % 4]:
@@ -104,6 +107,7 @@ for i, cat in enumerate(CATEGORIES):
         </div>
         """, unsafe_allow_html=True)
         if st.button(f"Browse", key=f"cat_{cat['id']}", use_container_width=True):
+            st.session_state.filter_category = cat["name"]
             st.switch_page("pages/1_Artists.py")
 
 st.markdown("<hr class='divider'>", unsafe_allow_html=True)
